@@ -138,7 +138,7 @@ function buildAPI(globalOptions, html, jar) {
     );
     if (newFBMQTTMatch) {
       irisSeqID = newFBMQTTMatch[2];
-      mqttEndpoint = newFBMQTTMatch[1].replace(/\\\/g, "/");
+      mqttEndpoint = newFBMQTTMatch[1].replace(/\\\\/g, "/");
       region = new URL(mqttEndpoint).searchParams.get("region").toUpperCase();
       log.info("login", `Got this account's message region: ${region}`);
     } else {
